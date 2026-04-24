@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protein-structure-ml"
+version = "0.1.0"
+description = "Deep learning for protein structure prediction and analysis"
+authors = [{name = "Kashif Saleem", email = "kashif415@users.noreply.github.com"}]
+license = {text = "Apache-2.0"}
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "biopython>=1.81",
+]
+
+[project.optional-dependencies]
+esm = ["transformers>=4.30", "accelerate", "fair-esm"]
+gnn = ["torch-geometric>=2.4"]
+viz = ["py3Dmol", "matplotlib", "nglview"]
+all = ["protein-structure-ml[esm,gnn,viz]"]
+dev = ["pytest", "pytest-cov", "black", "ruff"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B"]
